@@ -96,7 +96,10 @@
   const bowlImg = document.getElementById("bowl-img");
   const bowlShadow = document.getElementById("bowl-shadow");
   const marblePedestal = document.getElementById("marble-pedestal");
-  const chilliBaseGarnish = document.getElementById("chilli-base-garnish");
+  const baseGarnish = document.getElementById("base-garnish");
+  const garnishPiece1 = document.getElementById("garnish-piece-1");
+  const garnishPiece2 = document.getElementById("garnish-piece-2");
+  const garnishPiece3 = document.getElementById("garnish-piece-3");
   const flyingLayer = document.getElementById("flying-layer");
   const giantNameEl = document.getElementById("giant-name");
   const nameRuleLeft = document.getElementById("name-rule-left");
@@ -132,6 +135,18 @@
 
     bowlImg.src = p.bowlImage;
     bowlImg.alt = `${p.giantName} Bowl`;
+
+    // Update resting base garnish pieces to match current product (adjust size for small seeds)
+    const isSeed = idx >= 2;
+    const w1 = isSeed ? "13%" : "28%";
+    const w2 = isSeed ? "11%" : "24%";
+    const w3 = isSeed ? "10%" : "19%";
+    garnishPiece1.src = p.pieceImage;
+    garnishPiece2.src = p.pieceImage;
+    garnishPiece3.src = p.pieceImage;
+    garnishPiece1.style.width = w1;
+    garnishPiece2.style.width = w2;
+    garnishPiece3.style.width = w3;
 
     stageGlow.style.background = `radial-gradient(circle at 50% 46%, ${p.glow} 0%, ${p.glowSoft} 36%, rgba(246, 238, 231, 0) 68%)`;
     document.documentElement.style.setProperty("--accent", p.accent);
@@ -269,14 +284,10 @@
     bowlImg.style.opacity = fillProgress.toFixed(3);
     bowlEmptyImg.style.opacity = (1 - clamp((fillProgress - 0.78) / 0.22, 0, 1)).toFixed(3);
 
-    // Resting base garnish around the marble coaster (ONLY for 01 Dry Red Chilli)
-    if (isFirst) {
-      const garnishVis = easeOutCubic(clamp((effectiveT - 0.28) / 0.24, 0, 1)) * (1 - exitEase);
-      chilliBaseGarnish.style.opacity = garnishVis.toFixed(3);
-      chilliBaseGarnish.style.transform = `translate3d(0, ${((1 - garnishVis) * 14).toFixed(1)}px, 0)`;
-    } else {
-      chilliBaseGarnish.style.opacity = "0";
-    }
+    // Resting base garnish around the marble coaster for ALL products (1-3 fallen pieces)
+    const garnishVis = easeOutCubic(clamp((effectiveT - 0.26) / 0.24, 0, 1)) * (1 - exitEase);
+    baseGarnish.style.opacity = garnishVis.toFixed(3);
+    baseGarnish.style.transform = `translate3d(0, ${((1 - garnishVis) * 14).toFixed(1)}px, 0)`;
 
     // Bouncy flying transparent spice pieces (only active once user scrolls!)
     const vwScale = Math.min(1, window.innerWidth / 1280);

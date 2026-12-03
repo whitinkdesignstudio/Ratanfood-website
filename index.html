@@ -96,16 +96,17 @@
               <img src="assets/marble-coaster.webp" alt="" draggable="false" />
             </div>
 
-            <!-- Resting Base Ingredients (Only for 01 Dry Red Chilli) -->
-            <div class="chilli-base-garnish" id="chilli-base-garnish" aria-hidden="true">
-              <!-- Bottom-left small fresh green leaf -->
+            <!-- Resting Base Ingredients (Dynamic per product: 3 fallen spice pieces + leaf + crumbs) -->
+            <div class="chilli-base-garnish" id="base-garnish" aria-hidden="true">
+              <!-- Bottom-left small fresh green leaf & fallen spice piece -->
               <svg class="garnish-leaf-left" viewBox="0 0 64 42" width="54" height="36" fill="none">
                 <path d="M4 30C18 14 40 6 60 12C48 28 26 38 4 30Z" fill="#5e8c31"/>
                 <path d="M6 29C24 22 42 16 57 12" stroke="#8ab852" stroke-width="1.6" stroke-linecap="round"/>
               </svg>
-              <!-- Bottom-right resting dried red chillies + flakes/seeds -->
-              <img class="garnish-chilli-1" src="assets/chilli-piece.webp" alt="" draggable="false" />
-              <img class="garnish-chilli-2" src="assets/chilli-piece.webp" alt="" draggable="false" />
+              <img class="garnish-piece-3" id="garnish-piece-3" src="assets/chilli-piece.webp" alt="" draggable="false" />
+              <!-- Bottom-right resting spice pieces + flakes/seeds -->
+              <img class="garnish-chilli-1" id="garnish-piece-1" src="assets/chilli-piece.webp" alt="" draggable="false" />
+              <img class="garnish-chilli-2" id="garnish-piece-2" src="assets/chilli-piece.webp" alt="" draggable="false" />
               <span class="flake f1"></span>
               <span class="flake f2"></span>
               <span class="flake f3"></span>

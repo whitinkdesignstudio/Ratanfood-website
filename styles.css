@@ -440,6 +440,15 @@ body {
   filter: drop-shadow(0 8px 10px rgba(45, 25, 10, 0.25));
 }
 
+.garnish-piece-3 {
+  position: absolute;
+  bottom: 2%;
+  left: 6%;
+  width: 19%;
+  transform: rotate(22deg);
+  filter: drop-shadow(0 8px 10px rgba(45, 22, 10, 0.26));
+}
+
 .garnish-chilli-1 {
   position: absolute;
   bottom: 3%;
@@ -461,7 +470,7 @@ body {
 .flake {
   position: absolute;
   border-radius: 2px 5px 2px 4px;
-  background: #b91c1c;
+  background: var(--accent);
   box-shadow: 0 3px 5px rgba(45, 22, 10, 0.25);
 }
 
