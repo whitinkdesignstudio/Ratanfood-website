@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ratnaraj Foods — Our Popular Products</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700;800;900&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Fixed Top Navigation (Ratnaraj Foods Light Editorial Theme) -->
+  <header class="navbar">
+    <nav class="nav-group nav-left" aria-label="Primary Left">
+      <a href="#spice-showcase" class="nav-link active">Products</a>
+      <a href="#spice-showcase" class="nav-link">About Us</a>
+      <a href="#spice-showcase" class="nav-link">Our Brands</a>
+    </nav>
+
+    <a href="#spice-showcase" class="brand-mark" aria-label="Ratnaraj Foods Home">
+      <span class="rf-circle">
+        <svg viewBox="0 0 48 48" width="38" height="38" aria-hidden="true">
+          <circle cx="24" cy="24" r="21" fill="none" stroke="#a31616" stroke-width="2.4" />
+          <circle cx="24" cy="24" r="17.5" fill="none" stroke="#a31616" stroke-width="0.9" opacity="0.55" />
+          <text
+            x="24"
+            y="29.5"
+            text-anchor="middle"
+            font-family="'Playfair Display', Georgia, serif"
+            font-weight="800"
+            font-size="16"
+            fill="#a31616"
+            letter-spacing="-0.5"
+          >RF</text>
+        </svg>
+      </span>
+      <span class="brand-text">Ratnaraj Foods</span>
+    </a>
+
+    <nav class="nav-group nav-right" aria-label="Primary Right">
+      <a href="#spice-showcase" class="nav-link">Our Gallery</a>
+      <a href="#spice-showcase" class="nav-link">FAQ's</a>
+      <a href="#spice-showcase" class="nav-link">Contact</a>
+    </nav>
+  </header>
+
+  <!-- Single Scroll-Driven Showcase Section -->
+  <main>
+    <section id="spice-showcase" class="showcase-scroll-track" aria-label="Our Popular Products">
+      <div class="stage">
+        <!-- Warm Light Atmosphere & Subtle Spice Glow -->
+        <div class="stage-glow" id="stage-glow"></div>
+        <div class="stage-pattern" aria-hidden="true"></div>
+
+        <!-- Section Eyebrow -->
+        <div class="section-eyebrow">
+          <span class="eyebrow-sub">LOOK AT</span>
+          <span class="eyebrow-title">OUR POPULAR PRODUCTS</span>
+        </div>
+
+        <!-- Top-Left Editorial Info Panel (Blur-In Step 3) -->
+        <aside class="info-panel" id="info-panel">
+          <div class="index-row">
+            <span class="product-index" id="product-index">01</span>
+            <span class="index-line"></span>
+          </div>
+          <h1 class="product-title" id="product-title">Dry Red<br />Chilli</h1>
+          <p class="product-desc" id="product-desc">
+            Sun-dried whole Guntur &amp; Kashmiri chillies bursting with vibrant crimson heat and smoky aroma.
+          </p>
+          <div class="meta-row">
+            <span class="spec-pill" id="product-spec">Whole &amp; Powder • Export Grade</span>
+            <a href="#spice-showcase" class="view-all-btn" id="view-all-btn">
+              <span>View All</span>
+              <span class="arrow-up">↑</span>
+            </a>
+          </div>
+        </aside>
+
+        <!-- Center Stage: Empty Bowl -> Bouncy Flying Ingredients -> Filled Bowl + Spaced Giant Name -->
+        <div class="center-column">
+          <div class="hero-stage" id="hero-stage">
+            <div class="bowl-aura" id="bowl-aura"></div>
+            <div class="bowl-shadow" id="bowl-shadow"></div>
+
+            <div class="bowl-frame" id="bowl-frame">
+              <img
+                id="bowl-empty-img"
+                class="bowl-layer bowl-empty"
+                src="assets/empty-bowl.png"
+                alt=""
+                draggable="false"
+              />
+              <img
+                id="bowl-img"
+                class="bowl-layer bowl-filled"
+                src="assets/chilli-bowl.png"
+                alt="Dry Red Chilli Bowl"
+                draggable="false"
+              />
+            </div>
+
+            <!-- 28 Bouncy Flying Transparent Ingredient Pieces -->
+            <div class="flying-layer" id="flying-layer" aria-hidden="true"></div>
+          </div>
+
+          <!-- One-Line Intro Heading (Visible before scroll, fades out quickly on scroll) -->
+          <p class="intro-tagline" id="intro-tagline">
+            Let’s fill your bowl with pure, handpicked Indian spices
+          </p>
+
+          <!-- Breathing Space + Giant Display Product Name (Blur-In Step 2) -->
+          <div class="giant-name-wrap">
+            <div class="giant-name" id="giant-name">Chilli</div>
+          </div>
+        </div>
+
+        <!-- Right-Side Interactive Index Rail (Blur-In Step 3) -->
+        <aside class="rail-nav" id="rail-nav" aria-label="Product Index">
+          <button class="rail-item active" data-index="0">
+            <span class="rail-num">01</span>
+            <span class="rail-label">Dry Red Chilli</span>
+            <span class="rail-bar"></span>
+          </button>
+          <button class="rail-item" data-index="1">
+            <span class="rail-num">02</span>
+            <span class="rail-label">Turmeric</span>
+            <span class="rail-bar"></span>
+          </button>
+          <button class="rail-item" data-index="2">
+            <span class="rail-num">03</span>
+            <span class="rail-label">Coriander</span>
+            <span class="rail-bar"></span>
+          </button>
+          <button class="rail-item" data-index="3">
+            <span class="rail-num">04</span>
+            <span class="rail-label">Cumin</span>
+            <span class="rail-bar"></span>
+          </button>
+        </aside>
+
+        <!-- Bottom-Left Scroll Cue -->
+        <div class="scroll-cue">
+          <span class="scroll-cue-text">SCROLL TO EXPLORE</span>
+          <div class="scroll-track-bar">
+            <div class="scroll-track-fill" id="scroll-progress-fill"></div>
+          </div>
+        </div>
+
+        <!-- Bottom-Right Counter -->
+        <div class="bottom-counter">
+          <span id="counter-current">01</span>
+          <span class="counter-sep">/</span>
+          <span>04</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
