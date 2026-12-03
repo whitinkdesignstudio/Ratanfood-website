@@ -95,7 +95,6 @@
   const bowlEmptyImg = document.getElementById("bowl-empty-img");
   const bowlImg = document.getElementById("bowl-img");
   const bowlShadow = document.getElementById("bowl-shadow");
-  const marblePedestal = document.getElementById("marble-pedestal");
   const baseGarnish = document.getElementById("base-garnish");
   const garnishPiece1 = document.getElementById("garnish-piece-1");
   const garnishPiece2 = document.getElementById("garnish-piece-2");
@@ -275,9 +274,6 @@
     bowlFrame.style.opacity = bowlOpacity.toFixed(3);
     bowlShadow.style.opacity = (bowlOpacity * 0.85).toFixed(3);
     bowlShadow.style.transform = `translateX(-50%) scale(${(0.82 + bowlEnterEase * 0.18).toFixed(3)})`;
-
-    marblePedestal.style.opacity = bowlOpacity.toFixed(3);
-    marblePedestal.style.transform = `translateX(-50%) scale(${(0.86 + bowlEnterEase * 0.14 - exitEase * 0.14).toFixed(3)})`;
 
     // Keep empty bowl 100% solid underneath while filled bowl smoothly builds up on top
     const fillProgress = easeOutCubic(clamp((effectiveT - 0.22) / 0.26, 0, 1));
