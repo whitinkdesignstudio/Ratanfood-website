@@ -59,7 +59,11 @@
         <!-- Section Eyebrow -->
         <div class="section-eyebrow">
           <span class="eyebrow-sub">LOOK AT</span>
-          <span class="eyebrow-title">OUR POPULAR PRODUCTS</span>
+          <div class="eyebrow-line-row">
+            <span class="eyebrow-rule"></span>
+            <span class="eyebrow-title">OUR POPULAR PRODUCTS</span>
+            <span class="eyebrow-rule"></span>
+          </div>
         </div>
 
         <!-- Top-Left Editorial Info Panel (Blur-In Step 3) -->
@@ -81,30 +85,54 @@
           </div>
         </aside>
 
-        <!-- Center Stage: Empty Bowl -> Bouncy Flying Ingredients -> Filled Bowl + Spaced Giant Name -->
+        <!-- Center Stage: Marble Tile + Empty/Filled Bowl + Resting Chilli Garnish + Flying Pieces -->
         <div class="center-column">
           <div class="hero-stage" id="hero-stage">
             <div class="bowl-aura" id="bowl-aura"></div>
             <div class="bowl-shadow" id="bowl-shadow"></div>
 
+            <!-- Round Marble Coaster Tile Pedestal under the Bowl -->
+            <div class="marble-pedestal" id="marble-pedestal" aria-hidden="true">
+              <div class="marble-top"></div>
+              <div class="marble-edge"></div>
+            </div>
+
+            <!-- Resting Base Ingredients (Only for 01 Dry Red Chilli) -->
+            <div class="chilli-base-garnish" id="chilli-base-garnish" aria-hidden="true">
+              <!-- Bottom-left small fresh green leaf -->
+              <svg class="garnish-leaf-left" viewBox="0 0 64 42" width="54" height="36" fill="none">
+                <path d="M4 30C18 14 40 6 60 12C48 28 26 38 4 30Z" fill="#5e8c31"/>
+                <path d="M6 29C24 22 42 16 57 12" stroke="#8ab852" stroke-width="1.6" stroke-linecap="round"/>
+              </svg>
+              <!-- Bottom-right resting dried red chillies + flakes/seeds -->
+              <img class="garnish-chilli-1" src="assets/chilli-piece.webp" alt="" draggable="false" />
+              <img class="garnish-chilli-2" src="assets/chilli-piece.webp" alt="" draggable="false" />
+              <span class="flake f1"></span>
+              <span class="flake f2"></span>
+              <span class="flake f3"></span>
+              <span class="seed s1"></span>
+              <span class="seed s2"></span>
+              <span class="seed s3"></span>
+            </div>
+
             <div class="bowl-frame" id="bowl-frame">
               <img
                 id="bowl-empty-img"
                 class="bowl-layer bowl-empty"
-                src="assets/empty-bowl.png"
+                src="assets/empty-bowl.webp"
                 alt=""
                 draggable="false"
               />
               <img
                 id="bowl-img"
                 class="bowl-layer bowl-filled"
-                src="assets/chilli-bowl.png"
+                src="assets/chilli-bowl.webp"
                 alt="Dry Red Chilli Bowl"
                 draggable="false"
               />
             </div>
 
-            <!-- 28 Bouncy Flying Transparent Ingredient Pieces -->
+            <!-- Bouncy Flying Transparent Ingredient Pieces -->
             <div class="flying-layer" id="flying-layer" aria-hidden="true"></div>
           </div>
 
@@ -113,9 +141,11 @@
             Let’s fill your bowl with pure, handpicked Indian spices
           </p>
 
-          <!-- Breathing Space + Giant Display Product Name (Blur-In Step 2) -->
+          <!-- Breathing Space + Giant Display Product Name (Blur-In) -->
           <div class="giant-name-wrap">
+            <span class="name-rule" id="name-rule-left"></span>
             <div class="giant-name" id="giant-name">Chilli</div>
+            <span class="name-rule" id="name-rule-right"></span>
           </div>
         </div>
 

@@ -34,8 +34,8 @@
       giantName: "Chilli",
       desc: "Sun-dried whole Guntur & Kashmiri chillies bursting with vibrant crimson heat and smoky aroma.",
       spec: "Whole & Powder • Export Grade",
-      bowlImage: "assets/chilli-bowl.png",
-      pieceImage: "assets/chilli-piece.png",
+      bowlImage: "assets/chilli-bowl.webp",
+      pieceImage: "assets/chilli-piece.webp",
       glow: "rgba(185, 28, 28, 0.16)",
       glowSoft: "rgba(217, 119, 6, 0.06)",
       accent: "#a31616",
@@ -47,8 +47,8 @@
       giantName: "Turmeric",
       desc: "High-curcumin Salem & Sangli turmeric fingers stone-ground for deep golden colour and earthy warmth.",
       spec: "Curcumin 5%+ • Pure Haldi",
-      bowlImage: "assets/turmeric-bowl.png",
-      pieceImage: "assets/turmeric-piece.png",
+      bowlImage: "assets/turmeric-bowl.webp",
+      pieceImage: "assets/turmeric-piece.webp",
       glow: "rgba(217, 148, 20, 0.18)",
       glowSoft: "rgba(180, 83, 9, 0.06)",
       accent: "#b45309",
@@ -60,8 +60,8 @@
       giantName: "Coriander",
       desc: "Crisp green-gold Kota dhania seeds bursting with bright citrusy notes and fresh herbal sweetness.",
       spec: "Eagle & Scooter Grade • Dhania",
-      bowlImage: "assets/coriander-bowl.png",
-      pieceImage: "assets/coriander-piece.png",
+      bowlImage: "assets/coriander-bowl.webp",
+      pieceImage: "assets/coriander-piece.webp",
       glow: "rgba(101, 163, 13, 0.16)",
       glowSoft: "rgba(132, 204, 22, 0.06)",
       accent: "#4d7c0f",
@@ -73,8 +73,8 @@
       giantName: "Cumin",
       desc: "Bold Unjha jeera seeds rich in essential oils for an unmistakable nutty, peppery depth.",
       spec: "99.5% Machine Clean • Jeera",
-      bowlImage: "assets/cumin-bowl.png",
-      pieceImage: "assets/cumin-piece.png",
+      bowlImage: "assets/cumin-bowl.webp",
+      pieceImage: "assets/cumin-piece.webp",
       glow: "rgba(180, 102, 42, 0.18)",
       glowSoft: "rgba(120, 62, 18, 0.06)",
       accent: "#9a4a16",
@@ -95,8 +95,12 @@
   const bowlEmptyImg = document.getElementById("bowl-empty-img");
   const bowlImg = document.getElementById("bowl-img");
   const bowlShadow = document.getElementById("bowl-shadow");
+  const marblePedestal = document.getElementById("marble-pedestal");
+  const chilliBaseGarnish = document.getElementById("chilli-base-garnish");
   const flyingLayer = document.getElementById("flying-layer");
   const giantNameEl = document.getElementById("giant-name");
+  const nameRuleLeft = document.getElementById("name-rule-left");
+  const nameRuleRight = document.getElementById("name-rule-right");
   const introTaglineEl = document.getElementById("intro-tagline");
   const railNav = document.getElementById("rail-nav");
   const railItems = Array.from(document.querySelectorAll(".rail-item"));
@@ -104,8 +108,8 @@
   const bottomCounterEl = document.querySelector(".bottom-counter");
   const counterCurrent = document.getElementById("counter-current");
 
-  // Preload empty bowl + all filled bowl & transparent piece images
-  new Image().src = "assets/empty-bowl.png";
+  // Preload empty bowl + all filled bowl & transparent WebP piece images
+  new Image().src = "assets/empty-bowl.webp";
   PRODUCTS.forEach((p) => {
     new Image().src = p.bowlImage;
     new Image().src = p.pieceImage;
@@ -257,10 +261,22 @@
     bowlShadow.style.opacity = (bowlOpacity * 0.85).toFixed(3);
     bowlShadow.style.transform = `translateX(-50%) scale(${(0.82 + bowlEnterEase * 0.18).toFixed(3)})`;
 
+    marblePedestal.style.opacity = bowlOpacity.toFixed(3);
+    marblePedestal.style.transform = `translateX(-50%) scale(${(0.86 + bowlEnterEase * 0.14 - exitEase * 0.14).toFixed(3)})`;
+
     // Keep empty bowl 100% solid underneath while filled bowl smoothly builds up on top
     const fillProgress = easeOutCubic(clamp((effectiveT - 0.22) / 0.26, 0, 1));
     bowlImg.style.opacity = fillProgress.toFixed(3);
     bowlEmptyImg.style.opacity = (1 - clamp((fillProgress - 0.78) / 0.22, 0, 1)).toFixed(3);
+
+    // Resting base garnish around the marble coaster (ONLY for 01 Dry Red Chilli)
+    if (isFirst) {
+      const garnishVis = easeOutCubic(clamp((effectiveT - 0.28) / 0.24, 0, 1)) * (1 - exitEase);
+      chilliBaseGarnish.style.opacity = garnishVis.toFixed(3);
+      chilliBaseGarnish.style.transform = `translate3d(0, ${((1 - garnishVis) * 14).toFixed(1)}px, 0)`;
+    } else {
+      chilliBaseGarnish.style.opacity = "0";
+    }
 
     // Bouncy flying transparent spice pieces (only active once user scrolls!)
     const vwScale = Math.min(1, window.innerWidth / 1280);
@@ -306,6 +322,8 @@
     giantNameEl.style.opacity = nameOp.toFixed(3);
     giantNameEl.style.filter = `blur(${nameBlur.toFixed(1)}px)`;
     giantNameEl.style.transform = `translate3d(0, ${nameY.toFixed(2)}px, 0)`;
+    nameRuleLeft.style.opacity = nameOp.toFixed(3);
+    nameRuleRight.style.opacity = nameOp.toFixed(3);
 
     // Left heading/info: hidden at scroll=0, slides & blurs in FROM LEFT on scroll for every product
     const sideT = isFirst
